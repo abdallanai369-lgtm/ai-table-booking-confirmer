@@ -24,7 +24,7 @@ def generate(v):
     )
 
 
-FIELDS = [('cname', 'اسم العميل', 'أستاذة دينا'), ('biz', 'اسم المطعم', 'مطعم أمواج'), ('date', 'يوم الحجز', 'الجمعة ٥ ديسمبر'), ('time', 'الساعة', '٨ مساء'), ('guests', 'عدد الأفراد', '٤')]
+FIELDS = [('cname', 'اسم العميل', 'أستاذة دينا'), ('biz', 'اسم المطعم', 'مطعم أمواج'), ('date', 'يوم الحجز', 'السبت ٥ ديسمبر'), ('time', 'الساعة', '٨ مساء'), ('guests', 'عدد الأفراد', '٤')]
 
 
 def main():
@@ -34,7 +34,10 @@ def main():
     print("=" * 50)
     values = {}
     for key, label, sample in FIELDS:
-        raw = input(f"{label} [{sample}]: ").strip()
+        try:
+            raw = input(f"{label} [{sample}]: ").strip()
+        except EOFError:
+            raw = ''
         values[key] = raw or sample
     print("\n----- الرسالة الجاهزة -----\n")
     print(generate(values))
