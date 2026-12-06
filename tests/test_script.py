@@ -90,6 +90,24 @@ class CliTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("--demo", r.stdout)
 
+    def test_phone_link_text(self):
+        r = run_cli("--demo", "--phone", "01012345678")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("https://wa.me/201012345678?text=", r.stdout)
+
+    def test_phone_link_json(self):
+        r = run_cli("--demo", "--phone", "01012345678", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        start = r.stdout.index("{")
+        data = json.loads(r.stdout[start:])
+        self.assertEqual(len(data["wa_links"]), 1)
+        self.assertTrue(data["wa_links"][0].startswith("https://wa.me/201012345678?text="))
+
+    def test_bad_phone_rejected(self):
+        r = run_cli("--demo", "--phone", "123")
+        self.assertNotEqual(r.returncode, 0)
+
 
 if __name__ == "__main__":
+
     unittest.main()
